@@ -1,0 +1,54 @@
+/* App.css - Global Styles and Root Variables */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+:root {
+  --mustard: rgb(235, 196, 22);
+  --nav-h: 76px;               /* default nav height */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;      /* smooth anchor scroll */
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;                  /* avoid overflow from 100vw on mobile */
+  font-family: "Inter", sans-serif;
+  background-color: #f3f4f6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid type on small screens */
+@media (max-width: 768px) { html { font-size: 14px; } }
+@media (max-width: 480px) { html { font-size: 13px; } }
+
+/* Prevent body scroll when modal is open */
+body.modal-open { overflow: hidden; }
+
+/* Hide scrollbar (optional) */
+body::-webkit-scrollbar { display: none; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* HiDPI polish */
+@media (min-resolution: 2dppx) {
+  .aboutUs-image-div,
+  .hero-image-1 {
+    image-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

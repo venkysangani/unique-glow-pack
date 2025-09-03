@@ -1,0 +1,206 @@
+/* WelcomeModal.css */
+
+/* Backdrop layer */
+.welcome-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: grid;
+  place-items: center;
+  z-index: 2000;                /* above sticky navbar */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+
+/* Shown state */
+.welcome-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Modal panel */
+.welcome-modal {
+  width: min(560px, 92vw);
+  background: #fff;
+  border: 2px solid var(--mustard);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  padding: clamp(18px, 3.5vw, 28px);
+  position: relative;
+  transform: translateY(10px) scale(0.98);
+  transition: transform .28s ease;
+}
+
+/* Scale in when open */
+.welcome-backdrop.is-open .welcome-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Close (X) button */
+.welcome-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: #fff;
+  color: #111;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.welcome-close:hover { 
+  background: #000; 
+  color: #fff; 
+  border-color: #000; 
+}
+
+.welcome-close:focus-visible { 
+  outline: 2px solid var(--mustard); 
+  outline-offset: 2px; 
+}
+
+/* Branding */
+.welcome-brand {
+  display: flex; 
+  align-self: center;
+  background-image: url('../../assets//logoLarge.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  justify-content: center;
+  align-items: center;
+  justify-content: center;
+  height: 4vw;
+  margin-left: 35%;
+  width: 10vw;
+  margin-top: 8px; 
+  margin-bottom: 10px;
+}
+
+
+
+.welcome-logo {
+  height: clamp(40px, 9vw, 64px);
+  width: auto; 
+  display: block;
+}
+
+/* Text */
+.welcome-heading {
+  text-align: center;
+  font-size: clamp(1.1rem, 3.3vw, 1.6rem);
+  margin: 10px 0 8px;
+  color: #000;
+}
+
+.welcome-subtext {
+  text-align: center;
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+  color: #333;
+  margin: 0 auto 16px;
+  max-width: 44ch;
+}
+
+/* Actions */
+.welcome-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0 6px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+  border: 1px solid transparent;
+}
+
+.btn:focus-visible { 
+  outline: 2px solid var(--mustard); 
+  outline-offset: 2px; 
+}
+
+.btn-primary {
+  background: var(--mustard);
+  color: #111;
+  border-color: var(--mustard);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(235,196,22,0.4);
+}
+
+.btn-outline {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.btn-outline:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+
+/* Don't show again */
+.welcome-optout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #444;
+  margin-top: 10px;
+}
+
+.welcome-optout input { 
+  transform: translateY(1px); 
+}
+
+/* Accessibility – reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .welcome-backdrop, .welcome-modal {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ------ Responsive tweaks ------ */
+@media (max-width: 768px) {
+  .welcome-modal { 
+    border-radius: 14px; 
+  }
+  .welcome-subtext { 
+    margin-bottom: 12px; 
+  }
+}
+
+@media (max-width: 520px) {
+  .welcome-actions { 
+    gap: 8px; 
+  }.welcome-brand{
+    height: 15vw;
+    width: 25vw
+  }
+  
+  .btn { 
+    padding: 9px 12px; 
+    font-weight: 600; 
+  }
+}

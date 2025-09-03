@@ -1,0 +1,120 @@
+/* HeroSection.css */
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 4vw, 32px);
+  padding: 20px 16px;
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
+  background-color: #000;
+  text-align: left;
+  scroll-margin-top: var(--nav-h);
+}
+
+
+/* transition: all 0.5s ease;
+}
+
+ */
+.hero-title {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: clamp(1.2rem, 4.5vw, 3rem);
+  line-height: 1.2;
+}
+
+.hero-title-text{
+  padding-left: 6vw;
+}
+
+
+.hero-title p {
+  font-family:'Inter';
+  font-weight: 500;
+  transition: 
+    color 0.3s ease-in-out,
+    transform 0.4s cubic-bezier(0.4, 0.2, 0.2, 1),
+    text-shadow 0.3s ease-in-out;
+}
+
+.hero-title p:hover {
+color: rgb(246, 211, 96);
+  font-weight: 600;
+  transform: scale(1.04);
+  text-shadow: #fff;
+  text-shadow: 0 0 8px rgba(232, 159, 1, 0.4);
+}
+
+
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+}
+
+.hero-image-1 {
+  width: min(70%, 560px);
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-image: url('../../assets/hero.png');
+  background-position: center;
+  border-radius: 12px;
+  height: 30vw;
+  transition: all 0.5s ease;
+  
+}
+
+.hero-image-1:hover {
+  transform: scale(1.02) rotateY(2deg);
+  box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.3);
+}
+
+/* --- HERO MEDIA QUERIES --- */
+
+@media (max-width: 1200px) {
+  .hero-section { padding-block: 32px; }
+}
+
+@media (max-width: 992px) {
+  .hero-section {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 24px;
+    min-height: auto;
+  }
+  .hero-title {width:100%; align-self:center;margin-top: 2vw;margin-bottom: 2vw;font-size: 6vw;}
+  .hero-image { width: 100%;align-self: center; height: auto;}
+  .hero-image-1 { width: min(100%, 680px); height: 70%;background-size: contain;background-repeat: no-repeat; }
+}
+
+@media (max-width: 768px) {
+  .hero-section { 
+    padding: 7vw; 
+    flex-direction: column;
+  }
+  .hero-title{
+    font-size: 12vw;
+    padding-top: 5vw;
+    padding-bottom: 5vw;
+  }
+  .hero-image-1 {  
+    height:75vw;
+  }
+  .hero-image{
+    height: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-image-1 {  
+    height:80vw;
+    padding-bottom: 40vw;
+  }
+}

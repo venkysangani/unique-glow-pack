@@ -1,0 +1,405 @@
+/* Contact Section - Professional Redesign */
+.contact-section {
+  padding-top: 20px;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #E89F01 0%, #1f2937 50%, #3b82f6 100%);
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Header */
+.contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 0 0 20px 0;
+  position: relative;
+  display: inline-block;
+}
+
+.contact-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #E89F01, #d97706);
+  border-radius: 2px;
+}
+
+.contact-subtitle {
+  font-size: 1.1rem;
+  color: #6b7280;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Main Content Layout */
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Left Side - Contact Information */
+.contact-info-section {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(232, 159, 1, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-info-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #E89F01, #d97706);
+}
+
+.contact-info-header {
+  margin-bottom: 40px;
+}
+
+.info-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 12px 0;
+}
+
+.info-subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Contact Details */
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(248, 250, 252, 0.8);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(232, 159, 1, 0.1);
+}
+
+.contact-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(232, 159, 1, 0.15);
+  border-color: rgba(232, 159, 1, 0.3);
+  background: rgba(232, 159, 1, 0.05);
+}
+
+/* Contact Icons */
+.contact-icon {
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.email-icon {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.phone-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.location-icon {
+  background: linear-gradient(135deg, #E89F01, #d97706);
+  color: white;
+}
+
+.hours-icon {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+}
+
+/* Contact Text */
+.contact-text {
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 6px 0;
+}
+
+.contact-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+}
+
+.contact-description {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Additional Info Cards */
+.additional-info {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1f2937, #374151);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(31, 41, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(31, 41, 55, 0.4);
+}
+
+/* Right Side - Google Map */
+.contact-map-section {
+  display: flex;
+  align-items: stretch;
+}
+
+.map-container {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(232, 159, 1, 0.1);
+}
+
+.map-header {
+  padding: 30px 30px 0;
+  text-align: center;
+}
+
+.map-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+}
+
+.map-subtitle {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.map-wrapper {
+  padding: 20px 30px 30px;
+  position: relative;
+}
+
+.google-map {
+  width: 100%;
+  height: 450px;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.google-map:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Map Overlay */
+.map-overlay {
+  position: absolute;
+  top: 35px;
+  left: 45px;
+  pointer-events: none;
+}
+
+.location-badge {
+  background: linear-gradient(135deg, #E89F01, #d97706);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(232, 159, 1, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .contact-content {
+    gap: 40px;
+  }
+  
+  .contact-info-section {
+    padding: 35px;
+  }
+  
+  .google-map {
+    height: 400px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 60px 15px;
+  }
+  
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .contact-title {
+    font-size: 2rem;
+  }
+  
+  .contact-subtitle {
+    font-size: 1rem;
+  }
+  
+  .contact-info-section {
+    padding: 30px 25px;
+  }
+  
+  .contact-item {
+    padding: 18px;
+    gap: 15px;
+  }
+  
+  .contact-icon {
+    padding: 10px;
+  }
+  
+  .info-title {
+    font-size: 1.5rem;
+  }
+  
+  .additional-info {
+    flex-direction: column;
+  }
+  
+  .info-card {
+    justify-content: center;
+  }
+  
+  .map-header {
+    padding: 25px 20px 0;
+  }
+  
+  .map-wrapper {
+    padding: 15px 20px 25px;
+  }
+  
+  .google-map {
+    height: 350px;
+  }
+  
+  .location-badge {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 50px 10px;
+  }
+  
+  .contact-title {
+    font-size: 1.8rem;
+  }
+  
+  .contact-info-section {
+    padding: 25px 20px;
+  }
+  
+  .contact-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .contact-details {
+    gap: 25px;
+  }
+  
+  .google-map {
+    height: 300px;
+  }
+  
+  .map-header {
+    padding: 20px 15px 0;
+  }
+  
+  .map-wrapper {
+    padding: 15px 15px 20px;
+  }
+}

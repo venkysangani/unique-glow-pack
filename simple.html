@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Unique Glow</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+  />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+
+<!-- ===== WELCOME MODAL (insert immediately after <body>) ===== -->
+
+<div id="welcome-backdrop" class="welcome-backdrop" aria-hidden="true">
+  <div
+    class="welcome-modal"
+    role="dialog"
+    aria-labelledby="welcome-title"
+    aria-modal="true"
+  >
+    <button class="welcome-close" aria-label="Close welcome" title="Close">
+      &times;
+    </button>
+
+    <div class="welcome-brand">
+      <!-- Use your brand logo; swap path if you have a smaller mobile logo -->
+      <img
+        src="./assets/logoLarge.png"
+        alt="Unique Glow Pack Systems"
+        class="welcome-logo"
+      />
+    </div>
+
+    <h2 id="welcome-title" class="welcome-heading">
+      Strength & Sustainability in Every Tape
+    </h2>
+
+    <p class="welcome-subtext">
+      Premium bopp tapes for packaging, safety, crafts & industrial applications.
+    </p>
+
+    <div class="welcome-actions">
+      <a href="#products" class="btn btn-primary">Explore Products</a>
+      <a href="#contact" class="btn btn-outline">Contact Us</a>
+    </div>
+
+    <label class="welcome-optout">
+      <input type="checkbox" id="dont-show-again" />
+      Don’t show again
+    </label>
+  </div>
+</div>
+
+
+
+
+
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="navbar-1">
+      <a class="brand" href="#home">
+        <img id="large_logo" src="./assets/logoLarge.png" alt="Unique Glow " />
+      </a>
+    </div>
+
+
+   <!-- Hamburger -->
+<button class="hamburger" onclick="toggleMenu()" aria-label="Toggle Navigation">
+  <span class="material-symbols-outlined">menu</span>
+</button>
+
+
+    <!-- Nav Links -->
+    <nav class="navbar-2">
+      <a class="nav-item" href="#home">Home</a>
+      <a class="nav-item" href="#products">Our Products</a>
+      <a class="nav-item" href="#about">About Us</a>
+      <a class="nav-item" href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section" id="home">
+      <div class="hero-title">
+        <p class="hero-title-text">
+          Strength and Sustainability in Every Glow Tape
+        </p>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-1"></div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section class="products" id="products">
+      <h2 class="h1-prod">Our Products</h2>
+      <div class="product-container">
+        <div class="product-item" id="product-item-one">
+          <a href="#contact-form" class="contact-link">Contact Us</a>
+        </div>
+        <div class="product-item" id="product-item-two">
+          <a href="#contact-form" class="contact-link">Contact Us</a>
+        </div>
+        <div class="product-item" id="product-item-three">
+          <a href="#contact-form" class="contact-link">Contact Us</a>
+        </div>
+        <div class="product-item" id="product-item-four">
+          <a href="#contact-form" class="contact-link">Contact Us</a>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- ===== ABOUT US ===== -->
+    <section class="aboutUs" id="about">
+      <h2 class="h1-about">About Us</h2>
+      <div class="aboutUs-wrapper">
+        <div class="aboutUs-text">
+          At Unique Glow, we specialize in creating high-quality, vibrant
+          Bopp tapes that combine functionality with style. With a passion
+          for innovation and a commitment to excellence, we design and
+          manufacture a wide range of colorful tapes for packaging, decoration,
+          safety markings, crafts, and industrial applications.
+        </div>
+        <div class="aboutUs-image">
+          <div class="aboutUs-image-div"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT INFO ===== -->
+    <section class="aboutUs" id="contact">
+      <h2 class="h1-contact">Contact Us</h2>
+      <p class="map-title">
+        We love to hear from you. Reach out using the information below:
+      </p>
+      <div class="aboutUs-wrapper">
+        <div id="contact-us-mail">
+          <p class="aboutUs-text-main">Email: uniqueglowpack22@gmail.com</p>
+          <p class="aboutUs-text-main">Phone: +91 9703064944</p>
+          <p class="aboutUs-text-main b">
+            Address: Munganda, P Gannavaram, 500038
+          </p>
+        </div>
+        <div class="aboutUs-image" id="contact-us-image">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.314605391194!2d73.18842237594958!3d22.30403874291583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc5c55aaaaaab%3A0xab95833534e39a3e!2sThe%20Banyan%20Tree!5e0!3m2!1sen!2sin!4v1723993950529!5m2!1sen!2sin"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT FORM ===== -->
+    <section class="form-container">
+      <h3>Contact Us</h3>
+      <form
+        id="contact-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+      >
+        <!-- Web3Forms Access Key -->
+        <input
+          type="hidden"
+          name="access_key"
+          value="3ec2bbfe-4abd-4643-8a3e-c4535b49cdc9"
+        />
+
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="number">Contact No:</label>
+          <input type="number" id="number" name="number" required />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message:</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <!-- Success/Error Messages -->
+      <div id="message-box" class="message-box message-hidden"></div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-bar">
+      <div class="footer-bar-item a">
+        <img id="footer-logo" src="./assets/logo (2).png" alt="Unique Glow Logo" />
+      </div>
+      <div class="footer-bar-item">
+        <p>
+          &copy; 2025  Unique Glow Pack
+          Systems. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JS ===== -->
+  <script src="./app.js" defer></script>
+</body>
+</html>

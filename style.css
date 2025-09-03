@@ -1,0 +1,896 @@
+/* ===========================================================
+   Unique Glow — Restructured & Documented Styles
+   Sections:
+     0) Root, Reset & Global
+     1) Navbar (base + MQs)
+     2) Hero (base + MQs)
+     3) Products (base + MQs)
+     4) About & Contact (base + MQs)
+     5) Contact Form (base + MQs)
+     6) Footer (base + MQs)
+     7) Utilities (scrollbar, motion, HiDPI)
+   Breakpoints used: 1366px, 1200px, 992px, 768px, 520px
+   =========================================================== */
+
+
+/* ===========================================================
+   0) ROOT, RESET & GLOBAL
+   =========================================================== */
+
+:root {
+  --mustard: rgb(235, 196, 22);
+  --nav-h: 76px;               /* default nav height */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;      /* smooth anchor scroll */
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;                  /* avoid overflow from 100vw on mobile */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid type on small screens */
+@media (max-width: 768px) { html { font-size: 14px; } }
+@media (max-width: 480px) { html { font-size: 13px; } }
+
+
+/* =========================================
+   WELCOME MODAL
+   Colors: uses --mustard (from :root), black, white
+   ========================================= */
+
+/* Prevent body scroll when modal is open */
+body.modal-open { overflow: hidden; }
+
+/* Backdrop layer */
+.welcome-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: grid;
+  place-items: center;
+  z-index: 2000;                /* above sticky navbar */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+
+/* Shown state */
+.welcome-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Modal panel */
+.welcome-modal {
+  width: min(560px, 92vw);
+  background: #fff;
+  border: 2px solid var(--mustard);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  padding: clamp(18px, 3.5vw, 28px);
+  position: relative;
+  transform: translateY(10px) scale(0.98);
+  transition: transform .28s ease;
+}
+
+/* Scale in when open */
+.welcome-backdrop.is-open .welcome-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Close (X) button */
+.welcome-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: #fff;
+  color: #111;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.welcome-close:hover { background: #000; color: #fff; border-color: #000; }
+.welcome-close:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+
+/* Branding */
+.welcome-brand {
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 8px; margin-bottom: 10px;
+}
+.welcome-logo {
+  height: clamp(40px, 9vw, 64px);
+  width: auto; display: block;
+}
+
+/* Text */
+.welcome-heading {
+  text-align: center;
+  font-size: clamp(1.1rem, 3.3vw, 1.6rem);
+  margin: 10px 0 8px;
+  color: #000;
+}
+.welcome-subtext {
+  text-align: center;
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+  color: #333;
+  margin: 0 auto 16px;
+  max-width: 44ch;
+}
+
+/* Actions */
+.welcome-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0 6px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+  border: 1px solid transparent;
+}
+.btn:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+
+.btn-primary {
+  background: var(--mustard);
+  color: #111;
+  border-color: var(--mustard);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(235,196,22,0.4);
+}
+
+.btn-outline {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+.btn-outline:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+
+/* Don’t show again */
+.welcome-optout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #444;
+  margin-top: 10px;
+}
+.welcome-optout input { transform: translateY(1px); }
+
+/* Accessibility – reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .welcome-backdrop, .welcome-modal {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ------ Responsive tweaks ------ */
+@media (max-width: 768px) {
+  .welcome-modal { border-radius: 14px; }
+  .welcome-subtext { margin-bottom: 12px; }
+}
+@media (max-width: 520px) {
+  .welcome-actions { gap: 8px; }
+  .btn { padding: 9px 12px; font-weight: 600; }
+}
+
+
+/* ===========================================================
+   1) NAVBAR
+   Structure (from your HTML):
+   .navbar
+     .navbar-1   (brand/logo container)
+       #large_logo
+     .hamburger  (mobile toggle button; you will add small logo here later)
+     .navbar-2   (nav links container)
+   =========================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  padding: 0 16px;
+  width: 100%;
+  background-color: var(--mustard);
+  color: #f9f9f9;
+}
+
+.navbar-1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#large_logo {
+  height: 4vw;
+  width: auto;
+  display: block;
+}
+
+/* Desktop menu */
+.navbar-2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 28px);
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  padding: 0.5rem 0.75rem;
+}
+
+.navbar a:hover{
+  opacity: 0.85;
+  background-color: #e2d1d1;
+  border-radius: .5vw;
+  font-weight: 700;
+  
+}
+
+.navbar-2 a{
+  color: #080808;
+  font-weight:bold ;
+}
+.navbar-2 a:hover {
+  opacity: 0.85;
+  background-color: #000;
+  border-radius: 1vw;
+  color: #ebe4e4;
+  font-weight: 700;
+  border: 1px solid black;
+}
+
+/* Hamburger: shown only on tablets/phones */
+/* Hamburger button base */
+.hamburger {
+  display: none; /* only show on mobile */
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 8px;
+}
+
+.hamburger .material-symbols-outlined {
+  font-size: 32px;     /* size of icon */
+  color: #111;         /* icon color (black) */
+  line-height: 1;
+}
+
+
+
+/* Placeholder for your future small logo inside the hamburger */
+#small_logo {
+  display: none;               /* displayed in mobile MQ */
+  height: 28px;
+  width: auto;
+}
+
+/* --- NAVBAR MEDIA QUERIES --- */
+
+/* <=1366px: tighten spacing a touch */
+@media (max-width: 1366px) {
+  :root { --nav-h: 72px; }
+}
+
+/* <=1200px: slightly smaller links */
+@media (max-width: 1200px) {
+  .navbar a { font-size: clamp(0.95rem, 1.2vw, 1.05rem); }
+}
+
+/* <=992px: prep for stacking on smaller screens */
+@media (max-width: 992px) {
+  :root { --nav-h: 68px; }
+}
+
+/* <=768px: mobile menu becomes vertical and collapsible */
+@media (max-width: 768px) {
+  :root { --nav-h: 64px; }
+
+  .hamburger { display: flex; }
+  #small_logo { display: block; }
+
+  .navbar {
+    align-items: center;
+  }
+
+  /* Collapse the menu by default on mobile */
+  .navbar-2 {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px 16px;
+  
+    z-index: 1000;
+    background: blanchedalmond;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+
+
+  .navbar-2 a{
+
+  }
+  /* When JS toggles .active we show it */
+  .navbar-2.active {
+    display: flex;
+  }
+
+  /* Mobile link style on the drop-down */
+  .navbar-2 .nav-item {
+    color: #111;
+    width: 100%;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .navbar-2 .nav-item:active { background: rgba(0,0,0,0.05); }
+}
+
+
+.hamburger .material-symbols-outlined {
+  font-size: 32px;
+  color: #111;
+  line-height: 1;
+}
+
+/* <=520px: slightly tighter navbar */
+@media (max-width: 520px) {
+  :root { --nav-h: 60px; }
+#large_logo {
+  height: 10vw;
+  width: auto;
+  display: block;
+}
+
+.navbar{
+  height: 17vw;
+}
+ 
+
+
+}
+
+
+/* ===========================================================
+   2) HERO
+   Structure:
+   .hero-section
+     .hero-title
+       .hero-title-text > p
+     .hero-image
+       .hero-image-1 (bg image)
+   =========================================================== */
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 4vw, 32px);
+  padding: 20px 16px;
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
+  background-color: #000;
+  text-align: left;
+  scroll-margin-top: var(--nav-h);
+}
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: clamp(1.35rem, 4.5vw, 3rem);
+  line-height: 1.2;
+}
+
+.hero-title-text{
+  padding-left: 6vw;
+}
+.hero-title  p:hover {
+  font-weight: 600;
+  color: rgb(237, 195, 68);
+  transform: scale(1.04);
+  transition: transform .4s cubic-bezier(.4,.2,.2,1), color .2s ease;
+}  
+
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+}
+
+.hero-image-1 {
+  width: min(70%, 560px);
+  aspect-ratio: 4 / 3;
+  background-image: url('./assets/image.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  height: 30vw;
+}
+
+/* --- HERO MEDIA QUERIES --- */
+
+@media (max-width: 1200px) {
+  .hero-section { padding-block: 32px; }
+}
+
+@media (max-width: 992px) {
+  .hero-section {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 24px;
+    min-height: auto;
+  }
+  .hero-title,
+  .hero-image { width: 100%; }
+  .hero-image-1 { width: min(100%, 680px); }
+}
+
+@media (max-width: 768px) {
+  .hero-section { padding: 7vw; 
+    flex-direction: column;
+    
+  }
+  .hero-title{
+    font-size: 12vw;
+  padding-top: 5vw;
+  padding-bottom: 5vw;
+  }
+  .hero-image-1 {  
+  height:75vw;}
+  .hero-image{
+    height: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-image-1 {  
+  height:80vw;
+  padding-bottom: 40vw;
+  }
+}
+
+
+/* ===========================================================
+   3) PRODUCTS
+   Structure:
+   .products
+     .h1-prod
+     .product-container
+       .product-item#product-item-*
+         .contact-link (anchor)
+   =========================================================== */
+
+.products {
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 8px;
+}
+
+.h1-prod {
+  color: var(--mustard);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  margin: 16px 0 8px;
+}
+
+.product-container {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  gap: 16px;
+  padding: 8px 12px 16px;
+}
+
+.product-container::-webkit-scrollbar { display: none; }
+
+.product-item {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: clamp(220px, 25vw, 340px);
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  border: 1px solid #FFC107;
+  background-color: #fff; /* default backdrop for contain images */
+}
+
+.product-item:hover { transform: translateY(-5px); }
+
+.contact-link {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) translateY(10px);
+  opacity: 0;
+  padding: 12px 24px;
+  background-color: yellowgreen;
+  color: #fff;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+.product-item:hover .contact-link {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+/* Product thumbnails */
+#product-item-one   { background-image: url(./assets/colorTapes.jpeg);   background-size: contain; background-position: center; background-repeat: no-repeat; }
+#product-item-two   { background-image: url(./assets/PrintingTapes.jpeg); background-size: contain; background-position: center; background-repeat: no-repeat;background-color: #f4f4f4; }
+#product-item-three { background-image: url(./assets/clearTapes.jpeg);    background-size: contain; background-position: center; background-repeat: no-repeat; }
+#product-item-four  { background-image: url(./assets/high-angle-desk-arrangement-with-colorful-tape.jpg); background-size: cover; background-position: bottom; background-repeat: no-repeat; }
+#product-item-five  { background-image: url(./assets/newglow.webp);       background-size: cover; background-position: bottom; background-repeat: no-repeat; }
+
+/* --- PRODUCTS MEDIA QUERIES --- */
+
+@media (max-width: 1366px) {
+  .product-item { width: clamp(220px, 24vw, 300px); }
+}
+
+@media (max-width: 768px) {
+  .product-container {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 6vw 12px;
+  }
+  .product-item {
+    width: 80vw;
+    scroll-snap-align: start;
+  }
+
+  .h1-prod{
+    margin-bottom: 7vw;
+    font-size: 8vw;
+  }
+}
+
+
+/* ===========================================================
+   4) ABOUT & CONTACT (INFO + MAP)
+   Structure (shared styles):
+   .aboutUs
+     .h1-about / .h1-contact
+     .map-title (only in contact)
+     .aboutUs-wrapper
+       .aboutUs-text OR #contact-us-mail
+       .aboutUs-image
+         .aboutUs-image-div (about)  OR  iframe (contact map)
+   =========================================================== */
+
+.aboutUs {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2vw;
+  scroll-margin-top: var(--nav-h);
+}
+
+.h1-about,
+.h1-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mustard);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  height: auto;
+  margin: 24px 0 16px;
+}
+
+.map-title {
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  margin-bottom: 16px;
+  color: #222;
+}
+
+.aboutUs-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(16px, 3vw, 28px);
+  padding: 0 1vw;
+}
+
+.aboutUs-text,
+#contact-us-mail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.6;
+  width: 50%;
+  padding: clamp(12px, 3vw, 24px);
+  color: #111;
+}
+
+.aboutUs-text-main {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.aboutUs-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  padding: 8px 0;
+}
+
+.aboutUs-image-div {
+  background-image: url('./assets/indudtry.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width:30vw;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+}
+
+/* Google Map frame in contact section */
+.aboutUs-image iframe {
+  border: none;
+  background-color: #f9f9f9;
+  width: min(100%, 640px);
+  height: clamp(260px, 40vw, 420px);
+  border-radius: 8px;
+}
+
+/* --- ABOUT & CONTACT MEDIA QUERIES --- */
+
+@media (max-width: 992px) {
+  .aboutUs-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+  .aboutUs-text,
+  #contact-us-mail,
+  .aboutUs-image {
+    width: 100%;
+  }
+
+  .h1-about{
+     
+    margin-bottom: 6vw;
+    font-size: 8vw;
+  
+  }
+
+}
+
+@media(max-width:600px){
+  .h1-contact{
+     margin-bottom: 6vw;
+    font-size: 8vw;
+  }
+  
+.aboutUs-image-div{
+  width:85vw;
+  background-size: cover;
+
+}
+  .map-title{
+    font-size: 5vw;
+  }
+}
+
+
+/* ===========================================================
+   5) CONTACT FORM
+   Structure:
+   .form-container
+     h3
+     form#contact-form (Web3Forms)
+       .form-group > label + input/textarea
+       button[type=submit]
+   =========================================================== */
+
+.form-container {
+  width: min(720px, 92vw);
+  margin: 48px auto 24px;
+  padding: clamp(20px, 3vw, 30px);
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  scroll-margin-top: var(--nav-h);
+}
+
+h3 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 700;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+button[type="submit"] {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--mustard);
+  color: #121212;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+button[type="submit"]:hover {
+  background-color: #74787c;
+  color: #f9f9f9;
+}
+
+/* --- FORM MEDIA QUERIES --- */
+
+@media (max-width: 768px) {
+  .form-container {
+    width: min(600px, 92vw);
+    margin: 32px auto;
+    padding: 20px;
+  }
+}
+
+
+/* ===========================================================
+   6) FOOTER
+   Structure:
+   footer > .footer-bar
+     .footer-bar-item (logo)
+     .footer-bar-item (text)
+   =========================================================== */
+
+.footer-bar {
+  width: 100%;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 12px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.footer-bar-item { display: flex; align-items: center;;
+}
+
+.footer-bar p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#footer-logo {
+  height: 40px;
+  width: 40px;
+  object-fit: contain;
+}
+
+/* --- FOOTER MQs --- */
+
+@media (max-width: 768px) {
+  .footer-bar { padding-block: 16px; }
+}
+
+
+/* ===========================================================
+   7) UTILITIES
+   =========================================================== */
+
+/* Hide scrollbar (optional) */
+body::-webkit-scrollbar { display: none; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* HiDPI polish */
+@media (min-resolution: 2dppx) {
+  .aboutUs-image-div,
+  .hero-image-1 {
+    image-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

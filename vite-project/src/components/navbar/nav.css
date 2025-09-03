@@ -1,0 +1,380 @@
+:root {
+  --mustard: #E89F01;
+  --nav-h: 80px;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.15);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --border-radius: 12px;
+}
+
+/* Main Navbar Container */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  padding: 0 2rem;
+  width: 100%;
+  background: linear-gradient(120deg, #EAD117 0%, #FCEF92 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--mustard);
+  box-shadow: 0 4px 20px var(--shadow-light);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Logo Section - Left Side */
+.navbar-1 {
+  display: flex;
+  align-items: center;
+  height: fit-content;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+
+  backdrop-filter: blur(5px);
+  
+}
+
+.navbar-1:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(232, 159, 1, 0.3);
+  border-color: var(--mustard);
+
+}
+
+#large_logo {
+  height: 55px;
+  width: 180px;
+  background-image: url('../../assets/logoLarge.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* Remove Brand Text - Not needed */
+.brand-text {
+  display: none;
+}
+
+.brand-name {
+  display: none;
+}
+
+.brand-tagline {
+  display: none;
+}
+
+/* Navigation Menu - Right Side */
+.navbar-2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  color: black;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: var(--border-radius);
+  transition: var(--transition-smooth);
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--mustard);
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--mustard) 0%, #d97706 100%);
+  border-color: var(--mustard);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(232, 159, 1, 0.4);
+}
+
+.nav-item:hover::before {
+  width: 80%;
+}
+
+.nav-item:active {
+  transform: translateY(0);
+}
+
+/* CTA Button Style (if you have a special nav item) */
+.nav-item.cta {
+  background: linear-gradient(135deg, var(--mustard) 0%, #d97706 100%);
+  color: white;
+  border-color: var(--mustard);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(232, 159, 1, 0.3);
+}
+
+.nav-item.cta:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(232, 159, 1, 0.4);
+}
+
+.nav-item.cta::before {
+  display: none;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px;
+  border-radius: var(--border-radius);
+  transition: var(--transition-smooth);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.hamburger:hover {
+  background: rgba(232, 159, 1, 0.2);
+  border-color: var(--mustard);
+  transform: scale(1.05);
+}
+
+.hamburger .material-symbols-outlined {
+  font-size: 28px;
+  color: #ffffff;
+  line-height: 1;
+}
+
+#small_logo {
+  display: none;
+  height: 35px;
+  width: 105px;
+  background-image: url('../../assets/logoLarge.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 6px;
+}
+
+/* Responsive Design */
+
+/* Large Desktop */
+@media (min-width: 1367px) {
+  :root { --nav-h: 85px; }
+  
+  .navbar {
+    padding: 0 3rem;
+  }
+  
+  .navbar-2 {
+    gap: 2.5rem;
+  }
+  
+  .nav-item {
+    font-size: 1.1rem;
+    padding: 14px 24px;
+  }
+}
+
+/* Desktop */
+@media (max-width: 1366px) {
+  :root { --nav-h: 80px; }
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0 1.5rem;
+  }
+  
+  .navbar-2 {
+    gap: 1.5rem;
+  }
+  
+  .nav-item {
+    font-size: 0.95rem;
+    padding: 10px 16px;
+  }
+  
+  .brand-name {
+    font-size: 1.3rem;
+  }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  :root { --nav-h: 75px; }
+  
+  .navbar-2 {
+    gap: 1rem;
+  }
+  
+  .nav-item {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
+
+/* Mobile Landscape */
+@media (max-width: 768px) {
+  :root { --nav-h: 70px; }
+  
+  .hamburger { 
+    display: flex; 
+  }
+  
+  #small_logo { 
+    display: block; 
+  }
+  
+  .navbar {
+    padding: 0 1rem;
+    align-items: center;
+  }
+  
+  .navbar-1 {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  
+  #large_logo {
+    display: none;
+  }
+  
+  .brand-name {
+    font-size: 1.1rem;
+  }
+  
+  .brand-tagline {
+    font-size: 0.75rem;
+  }
+  
+  /* Mobile Menu Dropdown */
+  .navbar-2 {
+    display: none;
+    position: absolute;
+    top: var(--nav-h);
+    right: 0;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem;
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    backdrop-filter: blur(10px);
+    border-top: 3px solid var(--mustard);
+    box-shadow: 0 8px 25px var(--shadow-medium);
+    animation: slideDown 0.3s ease;
+  }
+  
+  .navbar-2.active {
+    display: flex;
+  }
+  
+  .navbar-2 .nav-item {
+    color: #ffffff;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: var(--border-radius);
+    margin: 4px 0;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: var(--transition-smooth);
+  }
+  
+  .navbar-2 .nav-item:hover {
+    background: linear-gradient(135deg, var(--mustard) 0%, #d97706 100%);
+    border-color: var(--mustard);
+    transform: translateX(5px);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(232, 159, 1, 0.3);
+  }
+  
+  .navbar-2 .nav-item:active {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    transform: translateX(3px);
+  }
+  
+  .navbar-2 .nav-item::before {
+    display: none;
+  }
+}
+
+/* Mobile Portrait */
+@media (max-width: 520px) {
+  :root { --nav-h: 65px; }
+  
+  .navbar {
+    padding: 0 0.75rem;
+  }
+  
+  .navbar-1 {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  
+  .brand-name {
+    font-size: 1rem;
+  }
+  
+  .brand-tagline {
+    font-size: 0.7rem;
+  }
+  
+  #small_logo {
+    height: 35px;
+    width: 100px;
+  }
+  
+  .hamburger {
+    padding: 8px;
+  }
+  
+  .navbar-2 {
+    padding: 0.75rem;
+  }
+  
+  .navbar-2 .nav-item {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth scrolling enhancement */
+html {
+  scroll-behavior: smooth;
+}
